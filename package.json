@@ -1,9 +1,9 @@
 {
-  "name": "banco-andino-core-mobile-front",
+  "name": "portal-personal-los-andes",
   "private": true,
   "version": "1.0.0",
   "type": "module",
-  "description": "Banco Andino — Portal del personal (fuerza de ventas / asesores). Consume el Core Mobile FastAPI.",
+  "description": "Banco de los Andes — Portal del personal (fuerza de ventas / asesores). Consume el Core Mobile FastAPI.",
   "scripts": {
     "dev": "vite",
     "build": "vite build",

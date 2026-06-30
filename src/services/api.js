@@ -3,7 +3,16 @@ import axios from 'axios'
 export const TOKEN_KEY = 'cm_token'
 export const USER_KEY = 'cm_user'
 
-const baseURL = import.meta.env.VITE_BASE_URL || 'http://localhost:8003'
+if (!import.meta.env.VITE_API_BASE_URL) {
+  console.error(
+    '%c[ERROR] VITE_API_BASE_URL no está definida.\n' +
+    'Crea un archivo .env con:\n' +
+    '  VITE_API_BASE_URL=https://backend-core-los-andes.onrender.com\n' +
+    'O configúrala como variable de entorno en Vercel.',
+    'color: red; font-size: 14px; font-weight: bold;'
+  )
+}
+const baseURL = import.meta.env.VITE_API_BASE_URL || ''
 
 // Instancia central de axios para todo el portal del personal (Core Mobile).
 const api = axios.create({

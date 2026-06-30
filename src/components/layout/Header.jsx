@@ -1,20 +1,19 @@
 import { useState, useEffect, useRef } from 'react'
 import { useNavigate, useLocation } from 'react-router-dom'
 import {
-  LayoutDashboard, Briefcase, FileText, ShieldCheck, HandCoins,
-  BarChart3, Clock, ChevronDown, LogOut, User,
+  LayoutDashboard, CreditCard, Users, BarChart3, FileText, ShieldCheck,
+  ChevronDown, LogOut, User, Moon, Sun, Clock,
 } from 'lucide-react'
 import Logo from '../ui/Logo.jsx'
 import { useAuth } from '../../context/AuthContext.jsx'
 import { iniciales, humanizar } from '../../utils/format.js'
 
-// Pestañas principales del portal del personal.
 export const TABS = [
-  { to: '/inicio', label: 'Inicio', icon: LayoutDashboard },
-  { to: '/cartera', label: 'Cartera', icon: Briefcase },
+  { to: '/inicio', label: 'Dashboard', icon: LayoutDashboard },
   { to: '/solicitudes', label: 'Solicitudes', icon: FileText },
+  { to: '/creditos', label: 'Créditos', icon: CreditCard },
+  { to: '/clientes', label: 'Clientes', icon: Users },
   { to: '/evaluacion', label: 'Evaluación', icon: ShieldCheck },
-  { to: '/cobranza', label: 'Cobranza', icon: HandCoins },
   { to: '/reportes', label: 'Reportes', icon: BarChart3 },
 ]
 
@@ -24,10 +23,7 @@ function Reloj() {
     const id = setInterval(() => setNow(new Date()), 1000)
     return () => clearInterval(id)
   }, [])
-  const hh = String(now.getHours()).padStart(2, '0')
-  const mm = String(now.getMinutes()).padStart(2, '0')
-  const ss = String(now.getSeconds()).padStart(2, '0')
-  return <span className="cm-clock"><Clock size={15} /> {hh}:{mm}:{ss}</span>
+  return <span className="cm-clock"><Clock size={15} /> {now.toLocaleTimeString()}</span>
 }
 
 export default function Header() {
@@ -35,7 +31,13 @@ export default function Header() {
   const location = useLocation()
   const { user, logout } = useAuth()
   const [menuOpen, setMenuOpen] = useState(false)
+  const [darkMode, setDarkMode] = useState(() => localStorage.getItem('cm_dark') === 'true')
   const wrapRef = useRef(null)
+
+  useEffect(() => {
+    document.documentElement.setAttribute('data-theme', darkMode ? 'dark' : 'light')
+    localStorage.setItem('cm_dark', darkMode)
+  }, [darkMode])
 
   useEffect(() => {
     const onClick = (e) => {
@@ -55,29 +57,34 @@ export default function Header() {
       <div className="cm-topbar">
         <div className="cm-topbar-inner">
           <button className="cm-brand" onClick={() => navigate('/inicio')} aria-label="Inicio">
-            <Logo size={38} variant="light" subtitle="CORE FINANCIERO" />
+            <Logo size={38} variant="light" subtitle="ADMIN PORTAL" />
           </button>
 
           <div className="cm-topbar-right">
             <Reloj />
+            <button
+              className="cm-theme-toggle"
+              onClick={() => setDarkMode((d) => !d)}
+              aria-label="Alternar modo oscuro"
+              title={darkMode ? 'Modo claro' : 'Modo oscuro'}
+            >
+              {darkMode ? <Sun size={16} /> : <Moon size={16} />}
+            </button>
             <div className="cm-user-wrap" ref={wrapRef}>
               <button className="cm-user" onClick={() => setMenuOpen((o) => !o)}>
-                <span className="cm-avatar">{iniciales(user?.nombre)}</span>
+                <span className="cm-avatar">{iniciales(user?.nombre || user?.full_name)}</span>
                 <span className="cm-user-text">
-                  <strong>{user?.nombre || 'Asesor'}</strong>
-                  <small>{humanizar(user?.perfil)}</small>
+                  <strong>{user?.nombre || user?.full_name || 'Admin'}</strong>
+                  <small>{humanizar(user?.rol)}</small>
                 </span>
                 <ChevronDown size={16} />
               </button>
               {menuOpen && (
                 <div className="cm-user-menu">
                   <div className="cm-user-menu-head">
-                    <strong>{user?.nombre}</strong>
-                    <small>Código {user?.codigo_empleado} · {humanizar(user?.perfil)}</small>
+                    <strong>{user?.nombre || user?.full_name}</strong>
+                    <small>{user?.email} · {humanizar(user?.rol)}</small>
                   </div>
-                  <button onClick={() => { setMenuOpen(false); navigate('/inicio') }}>
-                    <User size={16} /> Mi panel
-                  </button>
                   <button onClick={onLogout}>
                     <LogOut size={16} /> Cerrar sesión
                   </button>

@@ -1,7 +1,21 @@
 import api from './api.js'
 
-/** Ficha completa del cliente. GET /clientes/{cliente_id}/ficha */
-export async function obtenerFicha(clienteId) {
-  const { data } = await api.get(`/clientes/${clienteId}/ficha`)
+export async function listarClientes() {
+  const { data } = await api.get('/clientes')
+  return data
+}
+
+export async function obtenerCliente(id) {
+  const { data } = await api.get(`/clientes/${id}`)
+  return data
+}
+
+export async function obtenerFicha(id) {
+  const { data } = await api.get(`/ficha/${id}`)
+  return data
+}
+
+export async function crearCliente(cliente) {
+  const { data } = await api.post('/clientes', cliente)
   return data
 }

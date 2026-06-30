@@ -1,42 +1,40 @@
 /**
- * Logo de marca de Banco Andino.
- * Isotipo: flor andina multicolor — pétalos con los colores del textil
- * (magenta, naranja, amarillo, verde, turquesa, morado) y centro cálido.
+ * Logotipo de Banco de los Andes — monograma BLA sobre círculo celeste.
  */
-const PETALOS = [
-  { a: 0, c: '#e6398b' },
-  { a: 60, c: '#f7941e' },
-  { a: 120, c: '#fbc02d' },
-  { a: 180, c: '#4caf50' },
-  { a: 240, c: '#00a9a5' },
-  { a: 300, c: '#8e24aa' },
-]
-
 export default function Logo({
   size = 44,
   wordmark = true,
   variant = 'dark',
-  subtitle = 'CORE FINANCIERO',
+  subtitle = 'FUERZA DE VENTAS',
 }) {
-  const textColor = variant === 'light' ? '#ffffff' : '#e2132b'
-  const subColor = variant === 'light' ? 'rgba(255,255,255,.85)' : '#6b6b7b'
+  const textColor = variant === 'light' ? '#ffffff' : '#1A1A1A'
+  const subColor = variant === 'light' ? 'rgba(255,255,255,.85)' : '#6B7280'
   const nameSize = Math.round(size * 0.5)
   const subSize = Math.max(9, Math.round(size * 0.23))
 
+  const gradId = `bla-grad-${size}`
+  const cx = size / 2
+  const r = size / 2
+  const fontSize = Math.max(10, r * 0.55)
+
   return (
     <span style={{ display: 'inline-flex', alignItems: 'center', gap: 12 }}>
-      <svg width={size} height={size} viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg" aria-label="Banco Andino" role="img">
-        {PETALOS.map((p) => (
-          <ellipse key={p.a} cx="24" cy="13" rx="6" ry="11" fill={p.c} transform={`rotate(${p.a} 24 24)`} opacity="0.95" />
-        ))}
-        <circle cx="24" cy="24" r="7" fill="#fbc02d" />
-        <circle cx="24" cy="24" r="3.4" fill="#e2132b" />
+      <svg width={size} height={size} viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg" aria-label="Banco de los Andes" role="img">
+        <defs>
+          <linearGradient id={gradId} x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" stopColor="#1DA1F2" />
+            <stop offset="100%" stopColor="#4FC3F7" />
+          </linearGradient>
+        </defs>
+        <circle cx="24" cy="24" r="23" fill={`url(#${gradId})`} />
+        <circle cx="24" cy="24" r="19.5" fill="none" stroke="rgba(255,255,255,0.5)" strokeWidth="1.5" />
+        <text x="24" y="29" textAnchor="middle" fill="#fff" fontSize="17" fontWeight="700" fontFamily="Segoe UI, sans-serif" letterSpacing="3">BLA</text>
       </svg>
 
       {wordmark && (
         <span style={{ display: 'flex', flexDirection: 'column', lineHeight: 1.04 }}>
           <span style={{ fontWeight: 800, fontSize: nameSize, color: textColor, letterSpacing: '-0.5px' }}>
-            Banco Andino
+            Banco de los Andes
           </span>
           {subtitle && (
             <span style={{ fontSize: subSize, fontWeight: 700, color: subColor, letterSpacing: '1.2px' }}>

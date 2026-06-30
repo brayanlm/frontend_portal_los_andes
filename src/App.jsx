@@ -4,15 +4,18 @@ import Header from './components/layout/Header.jsx'
 
 import LoginPage from './pages/LoginPage.jsx'
 import DashboardPage from './pages/DashboardPage.jsx'
-import CarteraPage from './pages/CarteraPage.jsx'
-import FichaClientePage from './pages/FichaClientePage.jsx'
 import SolicitudesPage from './pages/SolicitudesPage.jsx'
 import NuevaSolicitudPage from './pages/NuevaSolicitudPage.jsx'
+import CreditosPage from './pages/CreditosPage.jsx'
+import CreditDetailPage from './pages/CreditDetailPage.jsx'
+import ClientesPage from './pages/ClientesPage.jsx'
+import ClienteDetailPage from './pages/ClienteDetailPage.jsx'
 import EvaluacionPage from './pages/EvaluacionPage.jsx'
-import CobranzaPage from './pages/CobranzaPage.jsx'
 import ReportesPage from './pages/ReportesPage.jsx'
+import CarteraPage from './pages/CarteraPage.jsx'
+import CobranzaPage from './pages/CobranzaPage.jsx'
+import FichaClientePage from './pages/FichaClientePage.jsx'
 
-// Layout de las rutas autenticadas: cabecera + pestañas + contenido.
 function PrivateLayout({ children }) {
   return (
     <PrivateRoute>
@@ -27,18 +30,20 @@ function PrivateLayout({ children }) {
 export default function App() {
   return (
     <Routes>
-      {/* Público */}
       <Route path="/login" element={<LoginPage />} />
 
-      {/* Privado */}
       <Route path="/inicio" element={<PrivateLayout><DashboardPage /></PrivateLayout>} />
-      <Route path="/cartera" element={<PrivateLayout><CarteraPage /></PrivateLayout>} />
-      <Route path="/clientes/:clienteId/ficha" element={<PrivateLayout><FichaClientePage /></PrivateLayout>} />
       <Route path="/solicitudes" element={<PrivateLayout><SolicitudesPage /></PrivateLayout>} />
       <Route path="/solicitudes/nueva" element={<PrivateLayout><NuevaSolicitudPage /></PrivateLayout>} />
+      <Route path="/creditos" element={<PrivateLayout><CreditosPage /></PrivateLayout>} />
+      <Route path="/creditos/:id" element={<PrivateLayout><CreditDetailPage /></PrivateLayout>} />
+      <Route path="/clientes" element={<PrivateLayout><ClientesPage /></PrivateLayout>} />
+      <Route path="/clientes/:id" element={<PrivateLayout><ClienteDetailPage /></PrivateLayout>} />
       <Route path="/evaluacion" element={<PrivateLayout><EvaluacionPage /></PrivateLayout>} />
-      <Route path="/cobranza" element={<PrivateLayout><CobranzaPage /></PrivateLayout>} />
       <Route path="/reportes" element={<PrivateLayout><ReportesPage /></PrivateLayout>} />
+      <Route path="/cartera" element={<PrivateLayout><CarteraPage /></PrivateLayout>} />
+      <Route path="/cobranza" element={<PrivateLayout><CobranzaPage /></PrivateLayout>} />
+      <Route path="/ficha-cliente/:clienteId" element={<PrivateLayout><FichaClientePage /></PrivateLayout>} />
 
       <Route path="/" element={<Navigate to="/inicio" replace />} />
       <Route path="*" element={<Navigate to="/inicio" replace />} />

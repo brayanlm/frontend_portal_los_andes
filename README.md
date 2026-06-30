@@ -1,87 +1,53 @@
-# Core Financiero — Portal del Personal (Banco Andino)
+# Portal del Personal — Banco de los Andes
 
-Front-end en **React + Vite** para la fuerza de ventas / asesores de Banco Andino.
-Consume el backend **Core Mobile (FastAPI)** del proyecto
-`back_core_mobile_banco_andino_fastapi` (puerto **8003**).
+Front-end en **React + Vite** para la fuerza de ventas / asesores de Banco de los Andes.
 
-> Sistema interno · uso exclusivo del personal. El portal del **cliente**
-> (Banca por Internet) es un proyecto aparte (`banco_andino_banking_front_react`, puerto 5174).
+Consume el backend Core Mobile FastAPI (puerto **8010**).
 
-## Puesta en marcha
+## Modulos
 
-```powershell
-# 1) Instalar dependencias
-npm install
-
-# 2) Configurar la URL del backend (opcional, ya viene por defecto)
-copy .env.example .env   # VITE_BASE_URL=http://localhost:8003
-
-# 3) Levantar el front (portal del personal -> puerto 5173)
-npm run dev
-```
-
-Abrir http://localhost:5173
-
-### Acceso demo
-El seed del Core Mobile crea un asesor de prueba:
-
-| DNI / código | Contraseña |
-|--------------|------------|
-| `0001`       | `1234`     |
-
-El backend autentica por `codigo_empleado` + `password`; el campo de login se
-muestra como **Número de DNI** según el diseño del portal.
+- **Login** — pantalla dividida con carrusel "Nuestra esencia"
+- **Dashboard** — KPI del asesor (en cartera, visitados, mora, colocacion)
+- **Cartera** — cartera diaria + registro de visita con coordenadas
+- **Ficha 360** — perfil del cliente (posicion, historial, oferta)
+- **Solicitudes** — solicitudes de credito + notas internas
+- **Nueva solicitud** — captura de solicitud con cuota estimada
+- **Evaluacion** — pre-evaluacion + consulta a buro
+- **Cobranza** — mora diaria + registro de accion de cobranza
+- **Reportes** — productividad mensual por asesor
 
 ## Requisitos
-- Backend `back_core_mobile_banco_andino_fastapi` corriendo en `http://localhost:8003`
-  (`uvicorn main:app --reload --port 8003`) con el seed aplicado
-  (`python -m scripts.seed_bd_core_mobile`).
-- Node.js 18+.
 
-## Funcionalidades (consumen el API del Core Mobile)
+- Node.js 18+
+- Backend `backend_core_los_andes` corriendo en `http://localhost:8010`
 
-| Módulo | Pantalla | Endpoint(s) |
-|--------|----------|-------------|
-| Acceso | Login partido con carrusel "Nuestra esencia" | `POST /auth/login` |
-| Inicio | Dashboard con KPIs y accesos rápidos | `GET /cartera`, `GET /solicitudes` |
-| Cartera | Cartera del día + registro de visitas | `GET /cartera`, `POST /cartera/{id}/visita` |
-| Ficha | Ficha 360° del cliente (posición, historial, oferta) | `GET /clientes/{id}/ficha` |
-| Solicitudes | Tablero de expedientes + notas internas | `GET/POST /solicitudes`, `GET/POST /solicitudes/{id}/notas` |
-| Nueva solicitud | Alta de solicitud de crédito (con cuota estimada) | `POST /solicitudes` |
-| Evaluación | Pre-evaluación de capacidad de pago + consulta de buró | `POST /pre-evaluar`, `POST /buro/consulta` |
-| Cobranza | Mora del día + registro de gestión | `GET /cobranza/mora`, `POST /cobranza/accion` |
-| Reportes | Productividad mensual por asesor | `GET /reportes/productividad` |
+## Inicio rapido
 
-## Identidad de marca
-Paleta del textil andino (rojo `#e2132b`, magenta, naranja, amarillo, turquesa,
-verde, morado), isotipo de la **flor andina** y franja tejida. Las variables de
-color viven en `src/index.css` (`--hb-*`).
+```bash
+cd frontend_portal_los_andes
+npm run dev
+# Abre http://localhost:5173
+```
+
+## Variables de entorno
+
+```env
+VITE_API_BASE_URL=http://localhost:8010
+```
+
+> ⚠️ `VITE_API_BASE_URL` es **obligatoria**. Sin ella la app no puede conectar con el backend.
+> En producción (Vercel), configúrala en el panel del proyecto.
 
 ## Estructura
 
 ```
 src/
-  main.jsx                 punto de entrada (Router + AuthProvider)
-  App.jsx                  rutas públicas/privadas
-  index.css                tema Banco Andino + estilos del portal
-  context/AuthContext.jsx  sesión del asesor (JWT en localStorage)
-  services/
-    api.js                 axios central (Bearer + manejo de 401)
-    authService.js         login / sesión
-    carteraService.js  clientesService.js  solicitudesService.js
-    evaluacionService.js  cobranzaService.js  reportesService.js
-  components/
-    layout/  Header (topbar + pestañas)  PrivateRoute  PageHead
-    ui/      Logo  Alert  Badge  Money  Loader  Card  Modal
-  pages/
-    LoginPage  DashboardPage  CarteraPage  FichaClientePage
-    SolicitudesPage  NuevaSolicitudPage  EvaluacionPage
-    CobranzaPage  ReportesPage
-  utils/format.js          moneda, fechas, porcentajes, errores
+  main.jsx                 entry point (Router + AuthProvider)
+  App.jsx                  public/private routes
+  index.css                tema Banco de los Andes + estilos del portal
+  context/AuthContext.jsx  JWT session en localStorage
+  services/                api.js, authService, carteraService, ...
+  components/              layout/ (Header, PrivateRoute, PageHead), ui/ (Logo, Alert, Badge, ...)
+  pages/                   LoginPage, DashboardPage, CarteraPage, ...
+  utils/format.js          formateo de montos, fechas, etc.
 ```
-
-## Notas
-- La sesión (token JWT del asesor) se guarda en `localStorage` (`cm_token` / `cm_user`).
-  Ante un `401` el interceptor limpia la sesión y vuelve al login.
-- La pre-evaluación, el buró y la cuota estimada usan las reglas mock del backend
-  (en producción invocarían el motor de scoring del core).
