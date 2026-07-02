@@ -31,7 +31,7 @@ export default function ReportesPage() {
     <>
       <PageHead
         title="Productividad del equipo"
-        subtitle="Solicitudes y colocación del mes en curso"
+        subtitle="Solicitudes, colocación y créditos registrados"
         icon={BarChart3}
         actions={<button className="hb-btn hb-btn-gray hb-btn-sm" onClick={cargar}><RefreshCw size={15} /> Actualizar</button>}
       />
